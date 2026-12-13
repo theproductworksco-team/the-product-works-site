@@ -1,0 +1,59 @@
+{
+  "_readme": "Single source of truth for the site. Edit this file, then run `npm run build`. Only put verified facts here. Fields set to null are hidden on the page.",
+
+  "site": {
+    "name": "The Product Works",
+    "shortName": "TPW",
+    "tagline": "Tools that make work better.",
+    "description": "Digital tools and products designed to make work better.",
+    "url": "https://theproductworksco-team.github.io/the-product-works-site/",
+    "_urlNote": "Overridden at deploy time by the SITE_URL environment variable (the GitHub Actions workflow sets it to the real Pages or custom-domain URL).",
+    "title": "The Product Works | Profit tracking tools for online stores",
+    "metaDescription": "The Product Works builds practical tools for online sellers. Our E-commerce Profit Tracker shows the real profit of every order, product and month, in Google Sheets.",
+    "locale": "en",
+    "themeColor": "#101828",
+    "copyrightYear": 2026
+  },
+
+  "social": {
+    "_note": "No verified social accounts yet. Add full URLs here (e.g. \"instagram\": \"https://...\") and they appear in the footer automatically.",
+    "links": []
+  },
+
+  "contact": {
+    "_note": "No public contact channel yet. Support is planned through the messages of the sales platform. Set email to a real address to show it in the footer.",
+    "email": null
+  },
+
+  "legal": {
+    "_note": "Add URLs to published pages (license, refund policy, privacy). Hidden while empty.",
+    "links": []
+  },
+
+  "analytics": {
+    "_note": "provider: \"none\", \"plausible\" or \"ga4\". For plausible set id to your domain (e.g. theproductworks.com). For ga4 set id to the measurement ID (G-XXXXXXX). Events are always pushed to window.dataLayer.",
+    "provider": "none",
+    "id": null
+  },
+
+  "products": [
+    {
+      "id": "profit-tracker",
+      "featured": true,
+      "status": "testing",
+      "_statusNote": "testing = in final testing, no purchase link shown. available = shows buyUrl and price.",
+      "name": "E-commerce Profit Tracker",
+      "fullName": "E-commerce/Dropshipping Profit Tracker",
+      "version": "1.4",
+      "platform": "Google Sheets",
+      "language": "English",
+      "summary": "A Google Sheets template that calculates the real profit of every order, product, campaign and month, after product costs, shipping, fees, ads, refunds and fixed costs.",
+      "audience": "Online sellers and dropshippers of physical products, selling from their own stock or through a supplier, on any platform.",
+      "buyUrl": null,
+      "price": null,
+      "_priceNote": "A price has been discussed internally but is not published. Set price (e.g. \"US$12\") together with buyUrl when the sales page is live.",
+      "demoUrl": null,
+      "_demoNote": "Optional: a view-only link to the Example Store, if you decide to make it public."
+    }
+  ]
+}

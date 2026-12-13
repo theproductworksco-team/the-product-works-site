@@ -1,0 +1,15 @@
+{
+  "name": "the-product-works-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page for The Product Works. Static output for GitHub Pages; no runtime dependencies.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node build.mjs && node scripts/serve.mjs",
+    "check": "node build.mjs && node scripts/check.mjs",
+    "assets": "python -I tools/prepare_assets.py"
+  }
+}

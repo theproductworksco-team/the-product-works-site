@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="{{site.locale}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{site.title}}</title>
+  <meta name="description" content="{{site.metaDescription}}">
+  <link rel="canonical" href="{{site.url}}">
+  <meta name="theme-color" content="{{site.themeColor}}">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{site.name}}">
+  <meta property="og:title" content="{{site.title}}">
+  <meta property="og:description" content="{{site.metaDescription}}">
+  <meta property="og:url" content="{{site.url}}">
+  <meta property="og:image" content="{{block:og_image}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Product Works logo with the tagline: Tools that make work better.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+  {{block:analytics}}
+  {{block:json_ld}}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="The Product Works, back to top">
+        <picture>
+          <source type="image/webp" srcset="assets/brand/tpw-logo-dark.webp 1x, assets/brand/tpw-logo-dark@2x.webp 2x">
+          <img src="assets/brand/tpw-logo-dark.png" srcset="assets/brand/tpw-logo-dark.png 1x, assets/brand/tpw-logo-dark@2x.png 2x" width="160" height="42" alt="The Product Works">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+          <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
+        </button>
+        <ul class="nav-menu" id="nav-menu" data-nav-menu>
+          <li><a href="#product" data-track="nav_click" data-location="product">Product</a></li>
+          <li><a href="#how" data-track="nav_click" data-location="how">How it works</a></li>
+          <li><a href="#inside" data-track="nav_click" data-location="inside">See the numbers</a></li>
+          <li><a href="#standards" data-track="nav_click" data-location="about">About</a></li>
+          <li><a href="#faq" data-track="nav_click" data-location="faq">FAQ</a></li>
+          <li class="nav-cta">{{block:cta_nav}}</li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">Sales are not profit.</p>
+          <h1 id="hero-title" class="hero-title">See what your store <span class="accent">really keeps.</span></h1>
+          <p class="hero-sub">The Product Works builds practical tools for online sellers. Our E-commerce Profit Tracker turns your orders, ad spend and costs into the real profit of every order, product and month, in Google Sheets.</p>
+          <div class="hero-actions">
+            {{block:cta_hero}}
+            <a class="btn btn-ghost" href="#inside" data-track="cta_click" data-location="hero_secondary">See the numbers it gives you</a>
+          </div>
+          <ul class="hero-facts" aria-label="Product facts">
+            <li>Google Sheets template</li>
+            <li>Works with any sales platform</li>
+            <li>Step-by-step guide included</li>
+          </ul>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="panel panel-back" aria-hidden="true">
+            <div class="panel-back-head"><span>Products</span><span>Net profit</span><span>Status</span></div>
+            <div class="panel-back-row"><span>Silicone Kitchen Utensil Set</span><span>244.04</span><span class="tag tag-ok">On target</span></div>
+            <div class="panel-back-row"><span>Magnetic Phone Mount</span><span>161.85</span><span class="tag tag-ok">On target</span></div>
+            <div class="panel-back-row"><span>LED Strip Lights 5m</span><span>156.57</span><span class="tag tag-ok">On target</span></div>
+            <div class="panel-back-row"><span>Posture Corrector</span><span>97.22</span><span class="tag tag-warn">Below target</span></div>
+          </div>
+
+          <div class="panel panel-front">
+            <div class="panel-head">
+              <p class="panel-title">Where November's revenue went</p>
+              <p class="panel-chip">Example Store</p>
+            </div>
+            <p class="wf-total"><span class="wf-total-label">Net revenue</span><span class="wf-total-value">$964.13</span></p>
+            <ol class="waterfall" aria-label="Costs subtracted from net revenue">
+              <li style="--l:0;--w:29.08"><span class="wf-label">Product cost</span><span class="wf-bar"></span><span class="wf-value">−280.40</span></li>
+              <li style="--l:29.08;--w:10.58"><span class="wf-label">Shipping</span><span class="wf-bar"></span><span class="wf-value">−102.00</span></li>
+              <li style="--l:39.66;--w:1.88"><span class="wf-label">Platform fees</span><span class="wf-bar"></span><span class="wf-value">−18.14</span></li>
+              <li style="--l:41.54;--w:2.61"><span class="wf-label">Payment fees</span><span class="wf-bar"></span><span class="wf-value">−25.19</span></li>
+              <li style="--l:44.15;--w:28.27"><span class="wf-label">Ad spend</span><span class="wf-bar"></span><span class="wf-value">−272.54</span></li>
+              <li style="--l:72.42;--w:19.09"><span class="wf-label">Fixed costs</span><span class="wf-bar"></span><span class="wf-value">−184.00</span></li>
+              <li class="wf-result" style="--l:91.51;--w:8.49"><span class="wf-label">Net profit</span><span class="wf-bar"></span><span class="wf-value">$81.86</span></li>
+            </ol>
+            <p class="wf-foot"><strong>8.5%</strong> of revenue was left as profit after every cost.</p>
+          </div>
+          <figcaption class="hero-caption">Figures from the tracker's Example Store, a fictional store included with the product.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="section section-light" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="section-head section-head-split">
+          <p class="eyebrow"><span class="cells" data-step="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>The problem</p>
+          <h2 id="problem-title" class="h2">Your store shows sales. It doesn't show what you keep.</h2>
+          <p class="lead">Your sales platform reports revenue. Your real profit is what's left after product costs, shipping, fees, ads, refunds and the bills you pay every month, and those numbers live in different places.</p>
+        </div>
+
+        <ol class="questions">
+          <li>
+            <h3>Am I actually making money?</h3>
+            <p>Revenue goes up while the bank balance doesn't. Without every cost in one place, you can't tell which one is right.</p>
+          </li>
+          <li>
+            <h3>Which products carry the business?</h3>
+            <p>Your best seller and your most profitable product are often not the same item.</p>
+          </li>
+          <li>
+            <h3>Are my ads paying for themselves?</h3>
+            <p>The ROAS your ad platform reports doesn't know your product cost, shipping or fees.</p>
+          </li>
+          <li>
+            <h3>Where is the money going?</h3>
+            <p>Platform fees, payment fees and shipping are small per order and large per month.</p>
+          </li>
+          <li>
+            <h3>What am I forgetting?</h3>
+            <p>The store plan, apps and domain are charged whether you sell or not, and they rarely appear next to your sales.</p>
+          </li>
+          <li>
+            <h3>How much do I need to sell to break even?</h3>
+            <p>Without that number, every month is a guess until it's over.</p>
+          </li>
+        </ol>
+
+        <div class="problem-proof">
+          <p class="problem-proof-stat"><span>$964</span> in sales. <span class="accent-dark">$82</span> of profit.</p>
+          <p class="problem-proof-text">That was November in the tracker's Example Store. Seen side by side, the gap is obvious. Spread across a store dashboard, an ad account and a bank statement, it's easy to miss.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head section-head-split">
+          <p class="eyebrow"><span class="cells" data-step="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>How it works</p>
+          <h2 id="how-title" class="h2">Your numbers go in. Clear answers come out.</h2>
+          <p class="lead">The tracker is organized the way you work: set up once, record as you sell, and read the results whenever you need to decide something.</p>
+        </div>
+
+        <ol class="flow">
+          <li class="flow-step">
+            <span class="flow-cells" data-fill="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <p class="flow-num">Step 1 · once, about 15 minutes</p>
+            <h3 class="flow-title">Set up your store</h3>
+            <p>Choose your currency and VAT or sales tax, enter the fees of each channel you sell on, and add your products with their cost, shipping and price.</p>
+            <p class="flow-tabs">Settings · Channels · Products · Fixed Costs</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-cells" data-fill="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <p class="flow-num">Step 2 · every few days</p>
+            <h3 class="flow-title">Record sales and ads</h3>
+            <p>Type or paste each order and each campaign's results. Multi-product orders, discounts, refunds and cancellations are handled for you.</p>
+            <p class="flow-tabs">Sales · Advertising</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-cells" data-fill="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <p class="flow-num">Step 3 · whenever you decide</p>
+            <h3 class="flow-title">Read the real profit</h3>
+            <p>See net profit after fixed costs, break-even revenue, product rankings and ad returns, and test a new price before you change it in your store.</p>
+            <p class="flow-tabs">Dashboard · Monthly · Profitability Analyzer · Profit Calculator</p>
+          </li>
+        </ol>
+
+        <p class="flow-note"><strong>No integrations to set up.</strong> You type or paste your own data, so the tracker works with Shopify, Amazon, TikTok Shop, Mercado Libre, your own website or any other channel, in any country.</p>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCT ============ -->
+    <section class="section section-product" id="product" aria-labelledby="product-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="cells" data-step="3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Our first tool</p>
+        </div>
+
+        <article class="product" data-product="{{product.id}}">
+          <div class="product-main">
+            <p class="product-meta">{{product.platform}} · Version {{product.version}} · {{product.language}}</p>
+            <h2 id="product-title" class="product-name">{{product.name}}</h2>
+            <p class="product-summary">{{product.summary}}</p>
+
+            <h3 class="h4">What it helps you do</h3>
+            <ul class="checks">
+              <li><strong>Know the profit of every order,</strong> with shipping and payment fees charged once per order, and discounts, refunds and cancellations accounted for.</li>
+              <li><strong>Rank your products</strong> by net profit, margin and ROAS, with a status that flags the ones below your target margin.</li>
+              <li><strong>Judge your ads with your own costs:</strong> CTR, CPC, CPA and ROAS per campaign, plus break-even and target ROAS for each product.</li>
+              <li><strong>Find your break-even point</strong> in revenue and units, month by month, after fixed costs.</li>
+              <li><strong>Test prices safely:</strong> see projected profit, maximum CPA and the minimum price for your target margin before you change anything.</li>
+              <li><strong>Set monthly goals</strong> for revenue, profit, orders and units, and track optional inventory.</li>
+            </ul>
+
+            <div class="product-status">
+              {{block:product_status}}
+            </div>
+          </div>
+
+          <aside class="product-side" aria-label="Product details">
+            <dl class="specs">
+              <div><dt>Who it's for</dt><dd>{{product.audience}}</dd></div>
+              <div><dt>What you receive</dt><dd>The Template for your store, the Example Store filled with a fictional business, a customer guide (PDF) and an optional menu script that protects formulas and clears example data.</dd></div>
+              <div><dt>What you need</dt><dd>A computer and a free Google account. It runs in Google Sheets only; it is not an Excel file.</dd></div>
+              <div><dt>Currencies and tax</dt><dd>Store currency in USD, EUR, MXN, COP, ARS, CLP or PEN. Supplier costs in USD are converted with your exchange rate. VAT or sales tax is configurable and kept out of your profit.</dd></div>
+              <div><dt>Updates</dt><dd>All 1.x updates are included for buyers.</dd></div>
+            </dl>
+
+            <div class="sheets">
+              <p class="sheets-title">15 sheets, in three groups</p>
+              <div class="sheets-group"><p>You set up</p><ul><li>Start Here</li><li>Settings</li><li>Channels</li><li>Products</li><li>Fixed Costs</li><li>Goals</li><li>Inventory</li></ul></div>
+              <div class="sheets-group"><p>You record</p><ul><li>Sales</li><li>Advertising</li></ul></div>
+              <div class="sheets-group"><p>It calculates</p><ul><li class="is-key">Dashboard</li><li>Monthly</li><li>Profitability Analyzer</li><li>Profit Calculator</li><li>Glossary</li><li>Version</li></ul></div>
+            </div>
+          </aside>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ INSIDE / PRODUCT EXPERIENCE ============ -->
+    <section class="section section-inside" id="inside" aria-labelledby="inside-title">
+      <div class="wrap">
+        <div class="section-head section-head-split">
+          <p class="eyebrow"><span class="cells" data-step="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>See the numbers</p>
+          <h2 id="inside-title" class="h2">The answers the tracker gives you.</h2>
+          <p class="lead">Every figure below comes from the Example Store file that ships with the tracker: a fictional store with two months of orders and campaigns.</p>
+        </div>
+
+        <div class="tabs" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Tracker views">
+            <button role="tab" id="tab-dash" aria-controls="view-dash" aria-selected="true" data-track="demo_tab" data-location="dashboard">Dashboard</button>
+            <button role="tab" id="tab-prod" aria-controls="view-prod" aria-selected="false" tabindex="-1" data-track="demo_tab" data-location="products">Product ranking</button>
+            <button role="tab" id="tab-month" aria-controls="view-month" aria-selected="false" tabindex="-1" data-track="demo_tab" data-location="monthly">Month by month</button>
+            <button role="tab" id="tab-calc" aria-controls="view-calc" aria-selected="false" tabindex="-1" data-track="demo_tab" data-location="calculator">Price test</button>
+          </div>
+
+          <!-- Dashboard -->
+          <div class="view" role="tabpanel" id="view-dash" aria-labelledby="tab-dash" tabindex="0">
+            <div class="view-head">
+              <p class="view-q">How did my store do this month?</p>
+              <p class="view-src">Dashboard · Period: November 2026 · USD</p>
+            </div>
+            <div class="kpis">
+              <div class="kpi"><p class="kpi-label">Net revenue</p><p class="kpi-value">964.13</p><p class="kpi-sub">27 orders · 39 units</p></div>
+              <div class="kpi kpi-key"><p class="kpi-label">Net profit after fixed costs</p><p class="kpi-value">81.86</p><p class="kpi-sub">265.86 before fixed costs</p></div>
+              <div class="kpi"><p class="kpi-label">Net margin</p><p class="kpi-value">8.5%</p><p class="kpi-sub">refund rate 6.2%</p></div>
+              <div class="kpi"><p class="kpi-label">Break-even revenue</p><p class="kpi-value">667.28</p><p class="kpi-sub">revenue reached 144.5% of it</p></div>
+              <div class="kpi"><p class="kpi-label">Campaign spend</p><p class="kpi-value">272.54</p><p class="kpi-sub">campaign ROAS 5.03x</p></div>
+              <div class="kpi"><p class="kpi-label">MER</p><p class="kpi-value">3.54x</p><p class="kpi-sub">net revenue ÷ campaign spend</p></div>
+              <div class="kpi"><p class="kpi-label">Fixed costs</p><p class="kpi-value">184.00</p><p class="kpi-sub">store plan, apps and others</p></div>
+              <div class="kpi"><p class="kpi-label">Average order value</p><p class="kpi-value">35.71</p><p class="kpi-sub">3 cancelled orders excluded</p></div>
+            </div>
+            <div class="dash-row">
+              <div class="goal">
+                <p class="goal-label"><span>Revenue goal · 2,000.00</span><span>48.2%</span></p>
+                <div class="meter" role="img" aria-label="Revenue goal 48.2% reached"><span style="--p:48.2"></span></div>
+                <p class="goal-label"><span>Net profit goal · 300.00</span><span>27.3%</span></p>
+                <div class="meter" role="img" aria-label="Net profit goal 27.3% reached"><span style="--p:27.3"></span></div>
+              </div>
+              <div class="channels">
+                <p class="goal-label"><span>Sales by channel</span><span>Share</span></p>
+                <p class="channel"><span>Shopify</span><span>661.74</span><span>68.6%</span></p>
+                <p class="channel"><span>TikTok Shop</span><span>302.39</span><span>31.4%</span></p>
+                <p class="health"><span class="status-dot" aria-hidden="true"></span>Data health: 0 sales lines to review</p>
+              </div>
+            </div>
+            <p class="view-insight"><strong>What it tells you:</strong> the store cleared break-even, but ads and fixed costs took most of the contribution. Profit reached only 27% of the month's goal.</p>
+          </div>
+
+          <!-- Products -->
+          <div class="view" role="tabpanel" id="view-prod" aria-labelledby="tab-prod" tabindex="0" hidden>
+            <div class="view-head">
+              <p class="view-q">Which products carry the business?</p>
+              <p class="view-src">Profitability Analyzer · All dates · USD</p>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Product ranking table, scrolls horizontally">
+              <table class="data-table">
+                <thead>
+                  <tr><th scope="col">Product</th><th scope="col" class="num">Units</th><th scope="col" class="num">Net profit</th><th scope="col" class="num">Net margin</th><th scope="col" class="num">Actual ROAS</th><th scope="col" class="num">Break-even ROAS</th><th scope="col">Status</th><th scope="col" class="num">Profit rank</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Silicone Kitchen Utensil Set</th><td class="num">19</td><td class="num">244.04</td><td class="num">34.5%</td><td class="num">5.46x</td><td class="num">1.84x</td><td><span class="tag tag-ok">On target</span></td><td class="num">1</td></tr>
+                  <tr><th scope="row">Magnetic Phone Mount</th><td class="num">17</td><td class="num">161.85</td><td class="num">41.4%</td><td class="num">3.55x</td><td class="num">1.50x</td><td><span class="tag tag-ok">On target</span></td><td class="num">2</td></tr>
+                  <tr><th scope="row">LED Strip Lights 5m</th><td class="num is-hi">21</td><td class="num">156.57</td><td class="num">31.5%</td><td class="num">3.58x</td><td class="num">1.76x</td><td><span class="tag tag-ok">On target</span></td><td class="num">3</td></tr>
+                  <tr><th scope="row">Posture Corrector</th><td class="num">14</td><td class="num">97.22</td><td class="num">25.9%</td><td class="num">3.49x</td><td class="num">1.77x</td><td><span class="tag tag-warn">Below target</span></td><td class="num">4</td></tr>
+                  <tr><th scope="row">Pet Hair Remover Roller</th><td class="num">11</td><td class="num">70.30</td><td class="num">32.0%</td><td class="num">2.46x</td><td class="num">1.50x</td><td><span class="tag tag-ok">On target</span></td><td class="num">5</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="view-insight"><strong>What it tells you:</strong> LED Strip Lights sold the most units, but the Silicone Kitchen Utensil Set earned the most profit. Posture Corrector sits below the 30% target margin, so its price or ad spend needs a look.</p>
+          </div>
+
+          <!-- Monthly -->
+          <div class="view" role="tabpanel" id="view-month" aria-labelledby="tab-month" tabindex="0" hidden>
+            <div class="view-head">
+              <p class="view-q">How much do I need to sell to break even?</p>
+              <p class="view-src">Monthly · USD</p>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Monthly comparison table, scrolls horizontally">
+              <table class="data-table data-table-compare">
+                <thead>
+                  <tr><th scope="col">Metric</th><th scope="col" class="num">Oct 2026</th><th scope="col" class="num">Nov 2026</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Orders</th><td class="num">24</td><td class="num is-up">27</td></tr>
+                  <tr><th scope="row">Net revenue</th><td class="num">1,226.58</td><td class="num">964.13</td></tr>
+                  <tr><th scope="row">Ad spend</th><td class="num">285.53</td><td class="num">272.54</td></tr>
+                  <tr><th scope="row">Contribution profit</th><td class="num">424.11</td><td class="num">265.86</td></tr>
+                  <tr><th scope="row">Fixed costs</th><td class="num">79.00</td><td class="num is-down">184.00</td></tr>
+                  <tr><th scope="row">Net profit</th><td class="num">345.11</td><td class="num is-down">81.86</td></tr>
+                  <tr><th scope="row">Net margin</th><td class="num">28.1%</td><td class="num is-down">8.5%</td></tr>
+                  <tr><th scope="row">Break-even revenue</th><td class="num">228.48</td><td class="num">667.28</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="view-insight"><strong>What it tells you:</strong> November had more orders than October but less than a quarter of the profit. Revenue fell and fixed costs more than doubled, which pushed the break-even point from 228.48 to 667.28.</p>
+          </div>
+
+          <!-- Calculator -->
+          <div class="view" role="tabpanel" id="view-calc" aria-labelledby="tab-calc" tabindex="0" hidden>
+            <div class="view-head">
+              <p class="view-q">What happens if I change the price?</p>
+              <p class="view-src">Profit Calculator · Posture Corrector · try it</p>
+            </div>
+            <form class="calc" data-calc onsubmit="return false">
+              <div class="calc-inputs">
+                <p class="calc-fixed">Product cost 8.00 · shipping 4.00 · other costs 1.00 · target margin 30%</p>
+                <label class="calc-field" for="calc-price">
+                  <span>Selling price</span>
+                  <output for="calc-price" data-out="price">29.99</output>
+                </label>
+                <input id="calc-price" type="range" min="14.99" max="49.99" step="1" value="29.99" data-in="price">
+                <label class="calc-field" for="calc-cpa">
+                  <span>Expected ad cost per sale (CPA)</span>
+                  <output for="calc-cpa" data-out="cpa">10.00</output>
+                </label>
+                <input id="calc-cpa" type="range" min="0" max="25" step="0.5" value="10" data-in="cpa">
+              </div>
+              <div class="calc-results" aria-live="polite">
+                <div class="calc-r"><p>Profit before ads</p><p data-out="profit">16.99</p></div>
+                <div class="calc-r"><p>Margin</p><p data-out="margin">56.7%</p></div>
+                <div class="calc-r"><p>Break-even CPA</p><p data-out="becpa">16.99</p></div>
+                <div class="calc-r"><p>Max CPA at target margin</p><p data-out="maxcpa">7.99</p></div>
+                <div class="calc-r"><p>Minimum price for 30% margin</p><p data-out="minprice">18.57</p></div>
+                <div class="calc-r calc-r-key"><p>Profit per sale after ads</p><p data-out="after">6.99</p></div>
+              </div>
+            </form>
+            <p class="view-insight" data-calc-verdict><strong>What it tells you:</strong> at 29.99 with a 10.00 CPA, each sale keeps 6.99, but the ad cost is above the 7.99 maximum for a 30% margin, so the product misses its target.</p>
+            <p class="view-note">Same formulas as the tracker's Profit Calculator, shown here with VAT and platform fee at 0%, as in the Example Store.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY / DIFFERENTIATORS ============ -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="wrap why">
+        <div class="section-head why-head">
+          <p class="eyebrow"><span class="cells" data-step="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Why not build my own?</p>
+          <h2 id="why-title" class="h2">The details a quick spreadsheet gets wrong.</h2>
+          <p class="lead">A profit sheet looks simple until real orders arrive. These are the cases the tracker already handles, so your totals don't quietly drift.</p>
+        </div>
+        <ul class="details">
+          <li><h3>An order with two products</h3><p>Shipping and the fixed payment fee are charged once per order, not once per line.</p></li>
+          <li><h3>A cancelled order</h3><p>Left out of revenue, costs and profit everywhere, and counted separately.</p></li>
+          <li><h3>Ad spend not tied to a sale</h3><p>Still subtracted from profit, so your result always reflects what you really spent on ads.</p></li>
+          <li><h3>A typo in a product ID</h3><p>Flagged as "Product ID not found" instead of silently costing zero. Duplicate IDs are flagged too.</p></li>
+          <li><h3>Prices that include VAT</h3><p>Profits and margins are calculated on revenue without VAT, while fees are charged on what the customer pays.</p></li>
+          <li><h3>Typing over a formula</h3><p>Calculated cells warn you before you edit them, and every sheet marks which columns are yours to fill in.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ STANDARDS / TRUST ============ -->
+    <section class="section section-standards" id="standards" aria-labelledby="standards-title">
+      <div class="wrap standards">
+        <div class="standards-intro">
+          <p class="eyebrow"><span class="cells" data-step="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>About The Product Works</p>
+          <h2 id="standards-title" class="h2">Tools that make work better.</h2>
+          <p class="lead">We design digital tools for people who run online businesses: practical, clearly documented, and honest about what they do. The Profit Tracker is the first.</p>
+        </div>
+        <dl class="standards-list">
+          <div><dt>Checked before it ships</dt><dd>The tracker's calculations were verified against an independent model in 28 test scenarios, the largest with 4,999 sales lines, and the release went through hands-on tests in Google Sheets.</dd></div>
+          <div><dt>Documented, not just delivered</dt><dd>A Start Here guide inside the file, a glossary that explains every metric and how it's calculated, and a customer guide with a quick start, manual and FAQ.</dd></div>
+          <div><dt>A public change log</dt><dd>Every version lists what changed and why, from the first release to version 1.4.</dd></div>
+          <div><dt>Your data stays yours</dt><dd>Your copy lives in your own Google account. The tracker doesn't connect to your store or ad accounts, and nothing is sent to us.</dd></div>
+          <div><dt>Clear about the limits</dt><dd>Google Sheets only, in English. Sales and Advertising hold 4,999 rows each, and the Dashboard warns you if your data goes beyond them.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="cells" data-step="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>FAQ</p>
+          <h2 id="faq-title" class="h2">Questions before you buy.</h2>
+        </div>
+        <div class="faq" data-faq>
+          <details>
+            <summary>What do I receive?</summary>
+            <p>Two Google Sheets files with the same formulas: the Template, which you use for your store, and the Example Store, filled with a fictional business so you can see every sheet working before you type anything. You also get a customer guide (PDF) and an optional menu script that protects the formulas and clears the example data.</p>
+          </details>
+          <details>
+            <summary>How does a Google Sheets template work?</summary>
+            <p>You open the link you receive and choose <em>Make a copy</em>. The copy is saved to your Google Drive and belongs only to you. From there you type your settings, products, sales and campaigns, and the calculated sheets fill themselves.</p>
+          </details>
+          <details>
+            <summary>What do I need to use it? Does it work in Excel?</summary>
+            <p>A computer and a free Google account. The tracker works in Google Sheets only; an Excel version is not included. Use a computer for setup and data entry. You can open it in the Google Sheets app on your phone, but it's designed for a larger screen.</p>
+          </details>
+          <details>
+            <summary>Does it connect to my store or my ad accounts?</summary>
+            <p>No. You type or paste your orders and ad results. That keeps it working with any platform, in any country. When you paste, use Ctrl+Shift+V (Cmd+Shift+V on Mac) to paste values only.</p>
+          </details>
+          <details>
+            <summary>Are instructions included?</summary>
+            <p>Yes. The file opens on a Start Here sheet with a 4-step setup checklist, a daily and monthly routine, which cells to type in and a worked example. The customer guide adds a quick start, a manual for each sheet and an FAQ. Setup takes about 15 minutes.</p>
+          </details>
+          <details>
+            <summary>Who is it for? Is it only for dropshipping?</summary>
+            <p>It's for anyone running an online store that sells physical products, from their own stock or through a supplier. It's most useful once you have regular orders and want to know your real margins. If you're starting out, the Example Store and Profit Calculator help you understand the numbers before you spend on ads.</p>
+          </details>
+          <details>
+            <summary>Which currencies and taxes does it support?</summary>
+            <p>Your store currency can be USD, EUR, MXN, COP, ARS, CLP or PEN. If your supplier charges in USD, those costs are converted with the exchange rate you enter. You set your VAT or sales tax rate and whether your prices include it.</p>
+          </details>
+          <details>
+            <summary>Where can I get support? Are updates included?</summary>
+            <p>Every 1.x update, with fixes and improvements, is included for buyers. Support is handled through the messages of the store where you buy the tracker.</p>
+          </details>
+          <details>
+            <summary>When can I buy it?</summary>
+            <p>The tracker is in final testing with real sellers. When it goes on sale, the purchase link will appear on this page.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final" aria-labelledby="final-title">
+      <div class="final-cells" aria-hidden="true"></div>
+      <div class="wrap final-inner">
+        <h2 id="final-title" class="final-title">Stop guessing what your store earns.</h2>
+        <p class="final-sub">Put every order, cost and campaign in one place, and see the profit that's really left.</p>
+        <div class="hero-actions final-actions">{{block:cta_final}}</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <picture><source type="image/webp" srcset="assets/brand/tpw-logo-dark.webp 1x, assets/brand/tpw-logo-dark@2x.webp 2x"><img src="assets/brand/tpw-logo-dark.png" width="150" height="39" alt="The Product Works" loading="lazy" decoding="async"></picture>
+        <p class="footer-tag">{{site.tagline}}</p>
+        <p class="footer-desc">{{site.description}}</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-h">Explore</h3>
+        <ul>
+          <li><a href="#product">E-commerce Profit Tracker</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#inside">See the numbers</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      {{block:footer_links}}
+    </div>
+    <div class="wrap footer-base">
+      <p>© {{site.copyrightYear}} {{site.name}}</p>
+      <p>Example figures come from a fictional store and are not a promise of results.</p>
+    </div>
+  </footer>
+</body>
+</html>
