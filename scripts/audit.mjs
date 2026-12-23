@@ -98,7 +98,7 @@ for (const vp of VIEWPORTS) {
       const price = document.getElementById('calc-price'); price.value = '34.99'; price.dispatchEvent(new Event('input', { bubbles: true }));
       const o = k => document.querySelector('[data-out="' + k + '"]').textContent;
       // Expected values read from the Example Store Profit Calculator row (Posture Corrector, 34.99, CPA 10).
-      r.calcMatchesSheet = o('profit') === '21.99' && o('margin') === '62.8%' && o('maxcpa') === '11.49' && o('minprice') === '18.57' && o('after') === '11.99';
+      r.calcMatchesSheet = o('profit') === '18.25' && o('margin') === '54.9%' && o('maxcpa') === '8.27' && o('minprice') === '21.38' && o('after') === '8.25';
       r.calcValues = [o('profit'), o('margin'), o('maxcpa'), o('minprice'), o('after')].join(' | ');
       const tab = document.getElementById('tab-calc'); tab.focus();
       tab.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));

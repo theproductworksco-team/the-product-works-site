@@ -81,7 +81,7 @@
 
         <figure class="hero-visual">
           <div class="panel panel-back" aria-hidden="true">
-            <div class="panel-back-head"><span>Products</span><span>Net profit</span><span>Status</span></div>
+            <div class="panel-back-head"><span>Products</span><span>Contribution profit</span><span>Status</span></div>
             <div class="panel-back-row"><span>Silicone Kitchen Utensil Set</span><span>244.04</span><span class="tag tag-ok">On target</span></div>
             <div class="panel-back-row"><span>Magnetic Phone Mount</span><span>161.85</span><span class="tag tag-ok">On target</span></div>
             <div class="panel-back-row"><span>LED Strip Lights 5m</span><span>156.57</span><span class="tag tag-ok">On target</span></div>
@@ -165,7 +165,7 @@
         <ol class="flow">
           <li class="flow-step">
             <span class="flow-cells" data-fill="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <p class="flow-num">Step 1 · once, about 15 minutes</p>
+            <p class="flow-num">Step 1 · once</p>
             <h3 class="flow-title">Set up your store</h3>
             <p>Choose your currency and VAT or sales tax, enter the fees of each channel you sell on, and add your products with their cost, shipping and price.</p>
             <p class="flow-tabs">Settings · Channels · Products · Fixed Costs</p>
@@ -206,7 +206,7 @@
             <h3 class="h4">What it helps you do</h3>
             <ul class="checks">
               <li><strong>Know the profit of every order,</strong> with shipping and payment fees charged once per order, and discounts, refunds and cancellations accounted for.</li>
-              <li><strong>Rank your products</strong> by net profit, margin and ROAS, with a status that flags the ones below your target margin.</li>
+              <li><strong>Rank your products</strong> by contribution profit, margin and ROAS, with a status that flags the ones below your target margin.</li>
               <li><strong>Judge your ads with your own costs:</strong> CTR, CPC, CPA and ROAS per campaign, plus break-even and target ROAS for each product.</li>
               <li><strong>Find your break-even point</strong> in revenue and units, month by month, after fixed costs.</li>
               <li><strong>Test prices safely:</strong> see projected profit, maximum CPA and the minimum price for your target margin before you change anything.</li>
@@ -221,7 +221,7 @@
           <aside class="product-side" aria-label="Product details">
             <dl class="specs">
               <div><dt>Who it's for</dt><dd>{{product.audience}}</dd></div>
-              <div><dt>What you receive</dt><dd>The Template for your store, the Example Store filled with a fictional business, a customer guide (PDF) and an optional menu script that protects formulas and clears example data.</dd></div>
+              <div><dt>What you receive</dt><dd>The Template for your store, the Example Store filled with a fictional business, a Getting Started Guide and a Quick Reference Sheet (PDF), a captioned setup video and an optional menu script that protects formulas and clears example data.</dd></div>
               <div><dt>What you need</dt><dd>A computer and a free Google account. It runs in Google Sheets only; it is not an Excel file.</dd></div>
               <div><dt>Currencies and tax</dt><dd>Store currency in USD, EUR, MXN, COP, ARS, CLP or PEN. Supplier costs in USD are converted with your exchange rate. VAT or sales tax is configurable and kept out of your profit.</dd></div>
               <div><dt>Updates</dt><dd>All 1.x updates are included for buyers.</dd></div>
@@ -264,7 +264,7 @@
             <div class="kpis">
               <div class="kpi"><p class="kpi-label">Net revenue</p><p class="kpi-value">964.13</p><p class="kpi-sub">27 orders · 39 units</p></div>
               <div class="kpi kpi-key"><p class="kpi-label">Net profit after fixed costs</p><p class="kpi-value">81.86</p><p class="kpi-sub">265.86 before fixed costs</p></div>
-              <div class="kpi"><p class="kpi-label">Net margin</p><p class="kpi-value">8.5%</p><p class="kpi-sub">refund rate 6.2%</p></div>
+              <div class="kpi"><p class="kpi-label">Net profit margin</p><p class="kpi-value">8.5%</p><p class="kpi-sub">refund rate 6.2%</p></div>
               <div class="kpi"><p class="kpi-label">Break-even revenue</p><p class="kpi-value">667.28</p><p class="kpi-sub">revenue reached 144.5% of it</p></div>
               <div class="kpi"><p class="kpi-label">Campaign spend</p><p class="kpi-value">272.54</p><p class="kpi-sub">campaign ROAS 5.03x</p></div>
               <div class="kpi"><p class="kpi-label">MER</p><p class="kpi-value">3.54x</p><p class="kpi-sub">net revenue ÷ campaign spend</p></div>
@@ -297,14 +297,14 @@
             <div class="table-wrap" tabindex="0" role="region" aria-label="Product ranking table, scrolls horizontally">
               <table class="data-table">
                 <thead>
-                  <tr><th scope="col">Product</th><th scope="col" class="num">Units</th><th scope="col" class="num">Net profit</th><th scope="col" class="num">Net margin</th><th scope="col" class="num">Actual ROAS</th><th scope="col" class="num">Break-even ROAS</th><th scope="col">Status</th><th scope="col" class="num">Profit rank</th></tr>
+                  <tr><th scope="col">Product</th><th scope="col" class="num">Units</th><th scope="col" class="num">Contribution profit</th><th scope="col" class="num">Contribution margin</th><th scope="col" class="num">Actual ROAS</th><th scope="col" class="num">Break-even ROAS</th><th scope="col">Status</th><th scope="col" class="num">Profit rank</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Silicone Kitchen Utensil Set</th><td class="num">19</td><td class="num">244.04</td><td class="num">34.5%</td><td class="num">5.46x</td><td class="num">1.84x</td><td><span class="tag tag-ok">On target</span></td><td class="num">1</td></tr>
-                  <tr><th scope="row">Magnetic Phone Mount</th><td class="num">17</td><td class="num">161.85</td><td class="num">41.4%</td><td class="num">3.55x</td><td class="num">1.50x</td><td><span class="tag tag-ok">On target</span></td><td class="num">2</td></tr>
-                  <tr><th scope="row">LED Strip Lights 5m</th><td class="num is-hi">21</td><td class="num">156.57</td><td class="num">31.5%</td><td class="num">3.58x</td><td class="num">1.76x</td><td><span class="tag tag-ok">On target</span></td><td class="num">3</td></tr>
-                  <tr><th scope="row">Posture Corrector</th><td class="num">14</td><td class="num">97.22</td><td class="num">25.9%</td><td class="num">3.49x</td><td class="num">1.77x</td><td><span class="tag tag-warn">Below target</span></td><td class="num">4</td></tr>
-                  <tr><th scope="row">Pet Hair Remover Roller</th><td class="num">11</td><td class="num">70.30</td><td class="num">32.0%</td><td class="num">2.46x</td><td class="num">1.50x</td><td><span class="tag tag-ok">On target</span></td><td class="num">5</td></tr>
+                  <tr><th scope="row">Silicone Kitchen Utensil Set</th><td class="num">19</td><td class="num">244.04</td><td class="num">34.5%</td><td class="num">5.46x</td><td class="num">2.28x</td><td><span class="tag tag-ok">On target</span></td><td class="num">1</td></tr>
+                  <tr><th scope="row">Magnetic Phone Mount</th><td class="num">17</td><td class="num">161.85</td><td class="num">41.4%</td><td class="num">3.55x</td><td class="num">1.79x</td><td><span class="tag tag-ok">On target</span></td><td class="num">2</td></tr>
+                  <tr><th scope="row">LED Strip Lights 5m</th><td class="num is-hi">21</td><td class="num">156.57</td><td class="num">31.5%</td><td class="num">3.58x</td><td class="num">2.17x</td><td><span class="tag tag-ok">On target</span></td><td class="num">3</td></tr>
+                  <tr><th scope="row">Posture Corrector</th><td class="num">14</td><td class="num">97.22</td><td class="num">25.9%</td><td class="num">3.49x</td><td class="num">2.18x</td><td><span class="tag tag-warn">Below target</span></td><td class="num">4</td></tr>
+                  <tr><th scope="row">Pet Hair Remover Roller</th><td class="num">11</td><td class="num">70.30</td><td class="num">32.0%</td><td class="num">2.46x</td><td class="num">1.79x</td><td><span class="tag tag-ok">On target</span></td><td class="num">5</td></tr>
                 </tbody>
               </table>
             </div>
@@ -328,8 +328,8 @@
                   <tr><th scope="row">Ad spend</th><td class="num">285.53</td><td class="num">272.54</td></tr>
                   <tr><th scope="row">Contribution profit</th><td class="num">424.11</td><td class="num">265.86</td></tr>
                   <tr><th scope="row">Fixed costs</th><td class="num">79.00</td><td class="num is-down">184.00</td></tr>
-                  <tr><th scope="row">Net profit</th><td class="num">345.11</td><td class="num is-down">81.86</td></tr>
-                  <tr><th scope="row">Net margin</th><td class="num">28.1%</td><td class="num is-down">8.5%</td></tr>
+                  <tr><th scope="row">Net profit after fixed costs</th><td class="num">345.11</td><td class="num is-down">81.86</td></tr>
+                  <tr><th scope="row">Net profit margin</th><td class="num">28.1%</td><td class="num is-down">8.5%</td></tr>
                   <tr><th scope="row">Break-even revenue</th><td class="num">228.48</td><td class="num">667.28</td></tr>
                 </tbody>
               </table>
@@ -345,7 +345,7 @@
             </div>
             <form class="calc" data-calc onsubmit="return false">
               <div class="calc-inputs">
-                <p class="calc-fixed">Product cost 8.00 · shipping 4.00 · other costs 1.00 · target margin 30%</p>
+                <p class="calc-fixed">Product cost 8.00 · shipping 4.00 · other costs 1.00 · platform fee 6% · expected discounts and refunds 5% · target margin 30%</p>
                 <label class="calc-field" for="calc-price">
                   <span>Selling price</span>
                   <output for="calc-price" data-out="price">29.99</output>
@@ -358,16 +358,16 @@
                 <input id="calc-cpa" type="range" min="0" max="25" step="0.5" value="10" data-in="cpa">
               </div>
               <div class="calc-results" aria-live="polite">
-                <div class="calc-r"><p>Profit before ads</p><p data-out="profit">16.99</p></div>
-                <div class="calc-r"><p>Margin</p><p data-out="margin">56.7%</p></div>
-                <div class="calc-r"><p>Break-even CPA</p><p data-out="becpa">16.99</p></div>
-                <div class="calc-r"><p>Max CPA at target margin</p><p data-out="maxcpa">7.99</p></div>
-                <div class="calc-r"><p>Minimum price for 30% margin</p><p data-out="minprice">18.57</p></div>
-                <div class="calc-r calc-r-key"><p>Profit per sale after ads</p><p data-out="after">6.99</p></div>
+                <div class="calc-r"><p>Profit before ads</p><p data-out="profit">13.78</p></div>
+                <div class="calc-r"><p>Margin</p><p data-out="margin">48.4%</p></div>
+                <div class="calc-r"><p>Break-even CPA</p><p data-out="becpa">13.78</p></div>
+                <div class="calc-r"><p>Max CPA at target margin</p><p data-out="maxcpa">5.23</p></div>
+                <div class="calc-r"><p>Minimum price for 30% margin</p><p data-out="minprice">21.38</p></div>
+                <div class="calc-r calc-r-key"><p>Profit per sale after ads</p><p data-out="after">3.78</p></div>
               </div>
             </form>
-            <p class="view-insight" data-calc-verdict><strong>What it tells you:</strong> at 29.99 with a 10.00 CPA, each sale keeps 6.99, but the ad cost is above the 7.99 maximum for a 30% margin, so the product misses its target.</p>
-            <p class="view-note">Same formulas as the tracker's Profit Calculator, shown here with VAT and platform fee at 0%, as in the Example Store.</p>
+            <p class="view-insight" data-calc-verdict><strong>What it tells you:</strong> at 29.99 with a 10.00 CPA, each sale keeps 3.78, but the ad cost is above the 5.23 maximum for a 30% margin, so the product misses its target.</p>
+            <p class="view-note">Same formulas and assumptions as the Profit Calculator in the Example Store: one unit per order, 6% platform fee, 5% of revenue expected to go to discounts and refunds, and no VAT.</p>
           </div>
         </div>
       </div>
@@ -401,8 +401,8 @@
           <p class="lead">We design digital tools for people who run online businesses: practical, clearly documented, and honest about what they do. The Profit Tracker is the first.</p>
         </div>
         <dl class="standards-list">
-          <div><dt>Checked before it ships</dt><dd>Before a version goes on sale, we compare its results with an independent calculation across a set of test scenarios. That check is still under way for the launch version.</dd></div>
-          <div><dt>Documented, not just delivered</dt><dd>A Start Here guide inside the file, a glossary that explains every metric and how it's calculated, and a customer guide with a quick start, manual and FAQ.</dd></div>
+          <div><dt>Checked before it ships</dt><dd>Before a version goes on sale, we compare its results with an independent calculation across a set of test scenarios. Version 1.5 matched in all 37 scenarios.</dd></div>
+          <div><dt>Documented, not just delivered</dt><dd>A Start Here guide inside the file, a glossary that explains every metric and how it's calculated, and a Getting Started Guide with images, a worked example and fixes for common problems.</dd></div>
           <div><dt>A change log in every file</dt><dd>The Version sheet lists what changed in each release and why.</dd></div>
           <div><dt>Your data stays yours</dt><dd>Your copy lives in your own Google account. The tracker doesn't connect to your store or ad accounts, and nothing is sent to us.</dd></div>
           <div><dt>Clear about the limits</dt><dd>Google Sheets only, in English. Sales and Advertising hold 4,999 rows each, and the Dashboard warns you if your data goes beyond them.</dd></div>
@@ -420,7 +420,7 @@
         <div class="faq" data-faq>
           <details>
             <summary>What do I receive?</summary>
-            <p>Two Google Sheets files with the same formulas: the Template, which you use for your store, and the Example Store, filled with a fictional business so you can see every sheet working before you type anything. You also get a customer guide (PDF) and an optional menu script that protects the formulas and clears the example data.</p>
+            <p>Two Google Sheets files with the same formulas: the Template, which you use for your store, and the Example Store, filled with a fictional business so you can see every sheet working before you type anything. You also get a Getting Started Guide and a Quick Reference Sheet (PDF), a captioned setup video and an optional menu script that protects the formulas and clears the example data.</p>
           </details>
           <details>
             <summary>How does a Google Sheets template work?</summary>
@@ -436,7 +436,7 @@
           </details>
           <details>
             <summary>Are instructions included?</summary>
-            <p>Yes. The file opens on a Start Here sheet with a 4-step setup checklist, a daily and monthly routine, which cells to type in and a worked example. The customer guide adds a quick start, a manual for each sheet and an FAQ.</p>
+            <p>Yes. The file opens on a Start Here sheet with a 4-step setup checklist, a daily and monthly routine, which cells to type in and a worked example. The Getting Started Guide explains each step with images and tells you how to fix common problems.</p>
           </details>
           <details>
             <summary>Who is it for? Is it only for dropshipping?</summary>

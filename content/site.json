@@ -44,7 +44,7 @@
       "_statusNote": "testing = in final testing, no purchase link shown. available = shows buyUrl and price.",
       "name": "E-commerce Profit Tracker",
       "fullName": "E-commerce/Dropshipping Profit Tracker",
-      "version": "1.4",
+      "version": "1.5",
       "platform": "Google Sheets",
       "language": "English",
       "summary": "A Google Sheets template that calculates the real profit of every order, product, campaign and month, after product costs, shipping, fees, ads, refunds and fixed costs.",

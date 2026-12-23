@@ -99,13 +99,15 @@
   });
 
   /* ---------- Profit Calculator demo ----------
-     Same formulas as the tracker's Profit Calculator sheet (VAT 0%, platform fee 0%):
-     profit before ads = price - variable cost; break-even CPA = profit before ads;
-     max CPA at target = profit before ads - price x target margin;
-     minimum price = variable cost / (1 - target margin - platform fee). */
+     Same formulas as the tracker's Profit Calculator sheet (v1.5, VAT 0%, one unit per order):
+     expected revenue = price x (1 - discounts and refunds %);
+     variable cost = costs + expected revenue x platform fee %;
+     profit before ads = expected revenue - variable cost; break-even CPA = profit before ads;
+     max CPA at target = profit before ads - expected revenue x target margin;
+     minimum price = costs / ((1 - discounts and refunds %) x (1 - target margin - platform fee %)). */
   var calc = document.querySelector("[data-calc]");
   if (calc) {
-    var COST = 8.0, SHIPPING = 4.0, OTHER = 1.0, TARGET = 0.3, FEE = 0;
+    var COST = 8.0, SHIPPING = 4.0, OTHER = 1.0, TARGET = 0.3, FEE = 0.06, LOST = 0.05;
     var priceIn = calc.querySelector('[data-in="price"]');
     var cpaIn = calc.querySelector('[data-in="cpa"]');
     var verdict = document.querySelector("[data-calc-verdict]");
@@ -123,17 +125,18 @@
     function update(fromUser) {
       var price = parseFloat(priceIn.value);
       var cpa = parseFloat(cpaIn.value);
-      var variable = COST + SHIPPING + OTHER + price * FEE;
-      var profit = price - variable;
-      var maxCpa = profit - price * TARGET;
-      var minPrice = variable / (1 - TARGET - FEE);
+      var expected = price * (1 - LOST);
+      var variable = COST + SHIPPING + OTHER + expected * FEE;
+      var profit = expected - variable;
+      var maxCpa = Math.max(0, profit - expected * TARGET);
+      var minPrice = (COST + SHIPPING + OTHER) / ((1 - LOST) * (1 - TARGET - FEE));
       var after = profit - cpa;
 
       out("price").textContent = fmt(price);
       out("cpa").textContent = fmt(cpa);
       out("profit").textContent = fmt(profit);
-      out("margin").textContent = pct(profit / price);
-      out("becpa").textContent = fmt(profit);
+      out("margin").textContent = pct(profit / expected);
+      out("becpa").textContent = fmt(Math.max(0, profit));
       out("maxcpa").textContent = fmt(maxCpa);
       out("minprice").textContent = fmt(minPrice);
       out("after").textContent = fmt(after);
@@ -142,11 +145,11 @@
 
       var msg;
       if (after < 0) {
-        msg = "each sale loses " + fmt(-after) + ". The ad cost is higher than the " + fmt(profit) + " break-even CPA.";
+        msg = "each sale loses " + fmt(-after) + ". The ad cost is higher than the " + fmt(Math.max(0, profit)) + " break-even CPA.";
       } else if (cpa > maxCpa) {
         msg = "each sale keeps " + fmt(after) + ", but the ad cost is above the " + fmt(maxCpa) + " maximum for a 30% margin, so the product misses its target.";
       } else {
-        msg = "each sale keeps " + fmt(after) + " (" + pct(after / price) + " after ads), within the 30% target margin.";
+        msg = "each sale keeps " + fmt(after) + " (" + pct(after / expected) + " after ads), within the 30% target margin.";
       }
       verdict.innerHTML = "<strong>What it tells you:</strong> at " + fmt(price) + " with a " + fmt(cpa) + " CPA, " + msg;
 
