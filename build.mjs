@@ -48,7 +48,7 @@ function productStatus(p) {
   return `
       <div class="status" role="note">
         <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>In final testing</p>
-        <p class="status-text">We are testing version ${esc(p.version)} with real sellers before it goes on sale. The purchase link will appear right here at launch.</p>
+        <p class="status-text">We are still testing and correcting the tracker before it goes on sale. The purchase link will appear right here at launch.</p>
         ${p.demoUrl ? `<a class="btn btn-ghost" href="${esc(p.demoUrl)}" rel="noopener" data-track="product_click" data-location="product_demo" data-product="${p.id}">View the Example Store</a>` : ""}
       </div>`;
 }
